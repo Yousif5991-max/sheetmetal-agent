@@ -1,5 +1,9 @@
 # SheetMetal Agent
 
+**Live demo:** https://yousif5991-max.github.io/sheetmetal-agent/ (GitHub Pages, HTTPS)
+
+![SheetMetal Agent live site](screenshots/01-live-home.png)
+
 An open agentic website (Open Agentic Web Challenge entry) for sheet-metal
 work. A front agent delegates to three specialists:
 
@@ -42,7 +46,9 @@ send `Access-Control-Allow-Origin: *` on the public agent files
 node SKILL_DIR/scripts/serve_site.mjs . --host 127.0.0.1 --port 8080
 ```
 
-Production hosting must be HTTPS. The action bridge
+Production hosting must be HTTPS. On GitHub Pages, commit an empty
+`.nojekyll` file at the site root; otherwise Pages runs Jekyll, which does
+not publish dot-folders such as `.well-known/`. The action bridge
 (`bridge/bridge-actions.js`) shares the four read actions with any calling
 origin; they compute only from public inputs and stated defaults.
 
