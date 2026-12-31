@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "sheetmetal_quote_network"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

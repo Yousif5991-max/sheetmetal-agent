@@ -1,0 +1,71 @@
+{
+  "brand": "SheetMetal Agent",
+  "networks": [
+    {
+      "name": "sheetmetal_quote_network",
+      "front_man": "sheetmetal_front",
+      "hocon": "./sheetmetal_quote_network.network.json",
+      "description": "Estimate sheet-metal blank sizes and weights, plan simple sheet nesting layouts, and draft 8D quality plans.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Estimate the blank size and weight for a 480 by 320 mm part in 1.5 mm stainless steel, quantity 10, with a 3 mm kerf.",
+        "How many 483 by 323 mm blanks fit on a 2000 by 1000 mm sheet with a 5 mm edge margin, and how many sheets do I need for 10 parts?",
+        "Laser-cut panels arrive with burrs on one long edge. Draft an 8D quality plan for this.",
+        "Can you order the sheets for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local read-only actions only. No partner sites are linked in this entry, so no peer origin is contacted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sheetmetal_quote_network",
+    "front_man": "sheetmetal_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sheetmetal_quote_network",
+        "front_man": "sheetmetal_front",
+        "aliases": ["sheetmetal_quote_network", "sheetmetal_front"],
+        "url": "sheetmetal_quote_network"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_sheetmetal_state",
+      "estimate_blank",
+      "plan_nesting_shelf",
+      "draft_8d_plan"
+    ]
+  }
+}

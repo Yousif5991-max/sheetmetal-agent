@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sheetmetal_quote_network",
+      "front_man": "sheetmetal_front",
+      "aliases": [
+        "sheetmetal_quote_network",
+        "sheetmetal_front"
+      ],
+      "url": "sheetmetal_quote_network"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

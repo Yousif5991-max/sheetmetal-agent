@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "sheetmetal_quote_network",
+  "front_man": "sheetmetal_front",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

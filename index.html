@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheetMetal Agent — quoting, nesting and 8D help</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>SheetMetal Agent</h1>
+  <p>An open agentic website for sheet-metal work: a front agent delegates to a quote estimator, a nesting planner and a quality 8D agent. The published agent network runs in your browser with the LLM provider and key you choose — no account, no server agent, and the host pays for no inference.</p>
+  <p class="files">Published artifacts:
+    <a href="agent-manifest.json">agent-manifest.json</a> ·
+    <a href="sheetmetal_quote_network.network.json">sheetmetal_quote_network.network.json</a> ·
+    <a href="links.json">links.json</a> ·
+    <a href="agent-mcp.json">agent-mcp.json</a> ·
+    <a href="bridge/action-bridge.html">action bridge</a>
+  </p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Part and sheet values</h2>
+    <div class="grid">
+      <label>Material
+        <select id="material">
+          <option value="steel">Steel</option>
+          <option value="stainless" selected>Stainless steel</option>
+          <option value="aluminum">Aluminum</option>
+          <option value="copper">Copper</option>
+          <option value="brass">Brass</option>
+        </select>
+      </label>
+      <label>Thickness (mm)<input id="thickness_mm" type="number" step="0.1" value="1.5"></label>
+      <label>Part length (mm)<input id="length_mm" type="number" step="1" value="480"></label>
+      <label>Part width (mm)<input id="width_mm" type="number" step="1" value="320"></label>
+      <label>Quantity<input id="qty" type="number" step="1" value="10"></label>
+      <label>Kerf (mm)<input id="kerf_mm" type="number" step="0.5" value="3"></label>
+      <label>Bend allowance (mm)<input id="bend_allowance_mm" type="number" step="0.1" value="0"></label>
+      <label>Sheet length (mm)<input id="sheet_length_mm" type="number" step="1" value="2000"></label>
+      <label>Sheet width (mm)<input id="sheet_width_mm" type="number" step="1" value="1000"></label>
+      <label>Edge margin (mm)<input id="edge_mm" type="number" step="1" value="5"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Quality problem (for the 8D agent)</h2>
+    <label>Problem<textarea id="problem" rows="2">Laser-cut panels arrive with burrs on one long edge.</textarea></label>
+    <div class="grid">
+      <label>Part<input id="part" type="text" placeholder="optional"></label>
+      <label>Process<input id="process" type="text" placeholder="e.g. laser cutting"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Run a calculation directly</h2>
+    <p class="hint">These buttons run the same calculations the assistant calls, using the form values above. Or ask the assistant below in plain words.</p>
+    <div class="row">
+      <button id="estimateBtn" class="primary">Estimate blank and weight</button>
+      <button id="nestingBtn">Plan nesting layout</button>
+      <button id="qualityBtn">Draft 8D plan</button>
+    </div>
+    <p id="summary" class="summary"></p>
+    <pre id="output" aria-live="polite"></pre>
+  </section>
+</main>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <div class="card-pad">
+    <h2 id="assistant-heading">Ask SheetMetal Agent</h2>
+    <p>Ask for a blank size and weight, a sheet layout, or an 8D plan for a quality problem. The assistant delegates to the matching specialist agent and answers from the calculations on this page.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The assistant's actions here only read and compute; nothing is ordered, sent or changed.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </div>
+</section>
+
+<footer>Estimates only — confirm alloy, grain direction, bend deduction and machine limits before any production quote. Published network instructions are public by design; keep credentials and customer data out of them.</footer>
+</body>
+</html>
